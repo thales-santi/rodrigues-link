@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rodrigues Sociedade de Advogados · Links</title>
+<meta name="description" content="Especialistas em cuidar da carreira dos Servidores Públicos de Minas Gerais há mais de uma década. Fale com a equipe pelo WhatsApp.">
+<meta name="theme-color" content="#0b0d0f">
+<meta property="og:title" content="Rodrigues Sociedade de Advogados">
+<meta property="og:description" content="Especialistas na carreira do Servidor Público de Minas Gerais.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --areia:#D2CBC1;      /* primary do site */
+    --creme:#EDECE7;      /* secondary */
+    --navy:#303D4D;       /* text */
+    --ouro:#D8B173;       /* accent */
+    --grafite:#31393D;
+    --grafite-2:#40484C;
+    --preto:#000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Montserrat",system-ui,sans-serif;
+    color:var(--creme);
+    background:#000;
+    background-image:
+      radial-gradient(120% 70% at 50% -10%, rgba(216,177,115,.10), transparent 60%),
+      linear-gradient(180deg,#000 0%,#1C2023 100%);
+    background-attachment:fixed;
+    min-height:100svh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* Linhas finas ecoando o traço do monograma */
+  .tracos{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+  .tracos path{fill:none;stroke:var(--areia);stroke-width:.6;stroke-opacity:.12}
+  .tracos path.ouro{stroke:var(--ouro);stroke-opacity:.22}
+  .tracos path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:desenha 3.2s cubic-bezier(.6,.1,.2,1) .2s forwards}
+  .tracos path:nth-child(2){animation-delay:.5s}
+  .tracos path:nth-child(3){animation-delay:.8s}
+  @keyframes desenha{to{stroke-dashoffset:0}}
+
+  main{
+    position:relative;z-index:1;
+    width:100%;max-width:440px;margin:0 auto;
+    min-height:100svh;
+    display:flex;flex-direction:column;
+    padding:56px 24px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .marca{text-align:center}
+  .marca img{width:min(232px,62vw);height:auto;display:block;margin:0 auto}
+
+  .intro{text-align:center;margin-top:30px}
+  .selo{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);
+  }
+  .selo::before,.selo::after{content:"";width:22px;height:1px;background:var(--ouro);opacity:.7}
+  .intro p{
+    margin-top:14px;
+    font-size:15px;line-height:1.6;font-weight:300;color:var(--areia);
+  }
+  .intro p strong{font-weight:500;color:var(--creme)}
+
+  .links{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+  .link{
+    position:relative;display:flex;align-items:center;gap:14px;
+    min-height:68px;padding:14px 18px;
+    border-radius:10px;text-decoration:none;
+    font-family:inherit;
+    transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .35s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .link .ic{
+    flex:0 0 40px;height:40px;border-radius:8px;
+    display:grid;place-items:center;
+    transition:background-color .35s ease;
+  }
+  .link .ic svg{width:21px;height:21px}
+  .link .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .link .t{font-size:15px;font-weight:600;letter-spacing:.01em}
+  .link .s{font-size:12.5px;font-weight:400;opacity:.8}
+  .link .seta{flex:0 0 auto;width:18px;height:18px;transition:transform .35s ease}
+  .link:hover .seta,.link:focus-visible .seta{transform:translateX(4px)}
+  .link:active{transform:scale(.985)}
+  .link:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+
+  /* Primário — o botão dourado do site (navy sobre ouro; hover inverte) */
+  .link.whats{
+    background:var(--ouro);color:var(--navy);
+    box-shadow:-15px 0 10px 0 rgba(0,0,0,.5);
+  }
+  .link.whats .ic{background:rgba(48,61,77,.12)}
+  .link.whats .ic svg{fill:var(--navy)}
+  .link.whats:hover{background:var(--navy);color:var(--ouro)}
+  .link.whats:hover .ic{background:rgba(216,177,115,.14)}
+  .link.whats:hover .ic svg{fill:var(--ouro)}
+
+  /* Secundário — contorno fino areia */
+  .link.site{
+    background:rgba(237,236,231,.03);color:var(--creme);
+    border:1px solid rgba(210,203,193,.28);
+  }
+  .link.site .ic{background:rgba(210,203,193,.08)}
+  .link.site .ic svg{stroke:var(--areia);fill:none}
+  .link.site:hover{border-color:var(--ouro);background:rgba(216,177,115,.06)}
+
+  .numeros{
+    margin-top:36px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid rgba(210,203,193,.14);
+    border-bottom:1px solid rgba(210,203,193,.14);
+  }
+  .numeros div{padding:16px 6px;text-align:center}
+  .numeros div+div{border-left:1px solid rgba(210,203,193,.14)}
+  .numeros b{display:block;font-size:19px;font-weight:600;color:var(--ouro);letter-spacing:.01em}
+  .numeros span{display:block;margin-top:4px;font-size:11px;line-height:1.35;color:var(--areia);opacity:.85}
+
+  .areas{margin-top:26px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--areia);opacity:.75;line-height:1.9}
+  .areas i{font-style:normal;color:var(--ouro);margin:0 6px}
+
+  footer{
+    margin-top:auto;padding-top:40px;text-align:center;
+    font-size:11px;line-height:1.7;color:var(--areia);opacity:.55;
+  }
+
+  /* Entrada */
+  .rev{opacity:0;transform:translateY(14px);animation:sobe .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.5s}
+  .d4{animation-delay:.62s}.d5{animation-delay:.8s}.d6{animation-delay:.95s}
+  @keyframes sobe{to{opacity:1;transform:none}}
+
+  /* filete dourado que corre no botão principal */
+  .link.whats::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.18) 50%,transparent 58%);
+    background-size:250% 100%;background-position:120% 0;
+    animation:brilho 5s ease-in-out 1.6s infinite;
+  }
+  .link.whats:hover::after{animation:none;opacity:0}
+  @keyframes brilho{0%{background-position:120% 0}30%,100%{background-position:-120% 0}}
+
+  @media (min-width:600px){
+    main{padding-top:84px}
+    .intro p{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rev{opacity:1;transform:none}
+    .tracos path{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+
+<svg class="tracos" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-20 140 C 120 150, 150 260, 60 330 S -40 520, 120 600 S 330 700, 430 820"/>
+  <path class="ouro" d="M430 60 C 300 90, 260 210, 340 300 S 440 470, 300 560"/>
+  <path d="M-30 700 C 90 640, 200 690, 260 780"/>
+</svg>
+
+<main>
+  <header class="marca rev d1">
+    <img src="assets/logo-claro.png" width="453" height="217" alt="Rodrigues Sociedade de Advogados">
+  </header>
+
+  <section class="intro rev d2">
+    <span class="selo">Servidor Público · MG</span>
+    <p>Especialistas em cuidar da carreira dos <strong>Servidores Públicos de Minas Gerais</strong> há mais de uma década.</p>
+  </section>
+
+  <nav class="links" aria-label="Links">
+    <a class="link whats rev d3" href="https://wa.me/553799779978" target="_blank" rel="noopener">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.23 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6-1.57a11.33 11.33 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.08 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02"/></svg>
+      </span>
+      <span class="txt">
+        <span class="t">Fale com um advogado</span>
+        <span class="s">Atendimento pelo WhatsApp</span>
+      </span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="link site rev d4" href="https://rodriguesociedadeadvogados.com/" target="_blank" rel="noopener">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/></svg>
+      </span>
+      <span class="txt">
+        <span class="t">Visite nosso site</span>
+        <span class="s">rodriguesociedadeadvogados.com</span>
+      </span>
+      <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </nav>
+
+  <section class="numeros rev d5" aria-label="Sobre o escritório">
+    <div><b>+13</b><span>anos de<br>atuação</span></div>
+    <div><b>+100</b><span>municípios<br>em MG</span></div>
+    <div><b>100%</b><span>atendimento<br>online</span></div>
+  </section>
+
+  <p class="areas rev d6">Administrativo<i>·</i>Bancário<br>Previdenciário<i>·</i>Tributário</p>
+
+  <footer>
+    Divinópolis/MG · OAB/MG nº 15.767<br>
+    © Rodrigues Sociedade de Advogados
+  </footer>
+</main>
+
+</body>
+</html>
